@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TemplateShop — Modèles HTML prêts à l'emploi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<!-- ╔══════════════════════════════════════════╗
+     ║  SUPABASE — Remplacez ces deux valeurs  ║
+     ║  Voir GUIDE.md étape 1                  ║
+     ╚══════════════════════════════════════════╝ -->
+<script>
+  const SUPABASE_URL  = 'https://VOTRE_ID.supabase.co';       // ← à remplacer
+  const SUPABASE_ANON = 'VOTRE_ANON_KEY';                     // ← à remplacer
+  const PAYPAL_CLIENT = 'VOTRE_PAYPAL_CLIENT_ID';             // ← à remplacer (sandbox ou live)
+  const SITE_URL      = 'https://votre-site.com';             // ← URL de votre site déployé
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<style>
+:root {
+  --bg:#0d0f14;--bg2:#13161e;--bg3:#1a1e2a;--surface:#1f2435;--surface2:#252b3b;
+  --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.13);
+  --text:#e8eaf0;--text2:#9ba3b8;--text3:#5a6278;
+  --gold:#e8a94d;--gold2:#f5c878;--gold-bg:rgba(232,169,77,0.1);--gold-border:rgba(232,169,77,0.25);
+  --green:#4ecb8d;--green-bg:rgba(78,203,141,0.1);
+  --blue:#5b9cf6;--blue-bg:rgba(91,156,246,0.1);
+  --red:#f06464;--red-bg:rgba(240,100,100,0.1);
+  --radius:10px;--radius-lg:16px;
+  --shadow:0 4px 24px rgba(0,0,0,0.4);--shadow-lg:0 8px 48px rgba(0,0,0,0.5);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(1.5rem,5vw,3rem);height:64px;background:rgba(13,15,20,0.88);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);}
+.nav-logo{font-family:'DM Serif Display',serif;font-size:1.35rem;color:var(--text);cursor:pointer;user-select:none;}
+.nav-logo span{color:var(--gold);}
+.nav-links{display:flex;align-items:center;gap:.25rem;}
+.nav-link{padding:6px 14px;border-radius:8px;font-size:.88rem;font-weight:500;color:var(--text2);cursor:pointer;transition:all .2s;border:none;background:none;font-family:'Outfit',sans-serif;}
+.nav-link:hover{color:var(--text);background:rgba(255,255,255,0.06);}
+.nav-link.active{color:var(--gold);}
+.nav-actions{display:flex;align-items:center;gap:10px;}
+.btn-sm{padding:7px 16px;border-radius:8px;font-size:.85rem;font-weight:500;cursor:pointer;transition:all .2s;font-family:'Outfit',sans-serif;}
+.btn-ghost{background:transparent;border:1px solid var(--border2);color:var(--text2);}
+.btn-ghost:hover{border-color:var(--gold-border);color:var(--gold);}
+.btn-primary{background:var(--gold);border:none;color:#0d0f14;font-weight:600;}
+.btn-primary:hover{background:var(--gold2);}
+.user-badge{display:flex;align-items:center;gap:8px;padding:5px 12px;background:var(--surface);border:1px solid var(--border);border-radius:20px;font-size:.83rem;color:var(--text2);cursor:pointer;transition:border-color .2s;}
+.user-badge:hover{border-color:var(--gold-border);}
+.avatar{width:26px;height:26px;border-radius:50%;background:var(--gold-bg);border:1px solid var(--gold-border);display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:600;color:var(--gold);}
+
+/* PAGES */
+.page{display:none;padding-top:64px;min-height:100vh;}
+.page.active{display:block;}
+
+/* HERO */
+.hero{position:relative;overflow:hidden;padding:clamp(80px,12vh,140px) clamp(1.5rem,6vw,4rem) clamp(80px,10vh,120px);text-align:center;}
+.hero::before{content:'';position:absolute;top:-200px;left:50%;transform:translateX(-50%);width:800px;height:600px;background:radial-gradient(ellipse,rgba(232,169,77,0.08) 0%,transparent 70%);pointer-events:none;}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:20px;background:var(--gold-bg);border:1px solid var(--gold-border);font-size:.8rem;font-weight:500;color:var(--gold);margin-bottom:2rem;}
+.hero h1{font-family:'DM Serif Display',serif;font-size:clamp(2.6rem,7vw,5.5rem);line-height:1.05;letter-spacing:-.02em;color:var(--text);max-width:820px;margin:0 auto 1.5rem;}
+.hero h1 em{font-style:italic;color:var(--gold);}
+.hero p{font-size:clamp(1rem,2vw,1.2rem);color:var(--text2);font-weight:300;max-width:540px;margin:0 auto 2.5rem;line-height:1.7;}
+.hero-ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+.btn-lg{padding:14px 28px;border-radius:10px;font-size:.95rem;font-weight:600;cursor:pointer;transition:all .2s;font-family:'Outfit',sans-serif;}
+.btn-gold{background:var(--gold);border:none;color:#0d0f14;}
+.btn-gold:hover{background:var(--gold2);transform:translateY(-1px);}
+.btn-outline{background:transparent;border:1px solid var(--border2);color:var(--text);}
+.btn-outline:hover{border-color:var(--gold-border);color:var(--gold);transform:translateY(-1px);}
+.hero-stats{display:flex;justify-content:center;gap:clamp(2rem,5vw,5rem);margin-top:clamp(3rem,6vh,5rem);padding-top:2.5rem;border-top:1px solid var(--border);flex-wrap:wrap;}
+.stat-val{font-family:'DM Serif Display',serif;font-size:2.2rem;color:var(--text);line-height:1;}
+.stat-label{font-size:.83rem;color:var(--text3);margin-top:4px;}
+
+/* SECTION */
+.section{padding:clamp(3rem,8vh,6rem) clamp(1.5rem,6vw,4rem);}
+.section-label{font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;}
+.section-title{font-family:'DM Serif Display',serif;font-size:clamp(1.8rem,4vw,2.8rem);color:var(--text);margin-bottom:1rem;line-height:1.15;}
+.section-title em{font-style:italic;color:var(--gold);}
+.section-sub{color:var(--text2);max-width:540px;font-weight:300;line-height:1.7;}
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;margin-top:3rem;}
+.feature-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.75rem;transition:border-color .25s,transform .25s;}
+.feature-card:hover{border-color:var(--gold-border);transform:translateY(-2px);}
+.feature-icon{width:44px;height:44px;border-radius:10px;background:var(--gold-bg);border:1px solid var(--gold-border);display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin-bottom:1.2rem;}
+.feature-card h3{font-size:1rem;font-weight:600;margin-bottom:.5rem;}
+.feature-card p{font-size:.875rem;color:var(--text2);line-height:1.6;font-weight:300;}
+
+/* TEMPLATES */
+.templates-header{padding:clamp(2.5rem,6vh,4.5rem) clamp(1.5rem,6vw,4rem) 0;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1.5rem;}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:1.5rem;padding:0 clamp(1.5rem,6vw,4rem);}
+.filter-btn{padding:6px 16px;border-radius:20px;font-size:.83rem;font-weight:500;cursor:pointer;transition:all .2s;font-family:'Outfit',sans-serif;background:var(--surface);border:1px solid var(--border);color:var(--text2);}
+.filter-btn.active,.filter-btn:hover{background:var(--gold-bg);border-color:var(--gold-border);color:var(--gold);}
+.templates-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.5rem;padding:2rem clamp(1.5rem,6vw,4rem);}
+.template-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;transition:border-color .25s,transform .25s,box-shadow .25s;cursor:pointer;}
+.template-card:hover{border-color:var(--border2);transform:translateY(-3px);box-shadow:var(--shadow);}
+.template-preview{width:100%;height:190px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+.template-preview-overlay{position:absolute;inset:0;background:rgba(0,0,0,0);transition:all .25s;display:flex;align-items:center;justify-content:center;opacity:0;}
+.template-card:hover .template-preview-overlay{opacity:1;background:rgba(0,0,0,0.45);}
+.preview-btn{padding:8px 18px;background:white;color:#0d0f14;border:none;border-radius:8px;font-size:.83rem;font-weight:600;cursor:pointer;font-family:'Outfit',sans-serif;}
+.template-body{padding:1.25rem 1.4rem 1.4rem;}
+.template-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:.8rem;}
+.tag{padding:3px 10px;border-radius:5px;font-size:.75rem;font-weight:500;}
+.tag-cat{background:var(--surface2);color:var(--text2);border:1px solid var(--border);}
+.tag-free{background:var(--green-bg);color:var(--green);border:1px solid rgba(78,203,141,0.2);}
+.tag-paid{background:var(--gold-bg);color:var(--gold);border:1px solid var(--gold-border);}
+.template-name{font-weight:600;font-size:1.05rem;margin-bottom:.35rem;}
+.template-desc{font-size:.85rem;color:var(--text2);line-height:1.55;font-weight:300;margin-bottom:1.1rem;}
+.template-features{list-style:none;margin-bottom:1.2rem;display:flex;flex-direction:column;gap:4px;}
+.template-features li{font-size:.8rem;color:var(--text2);display:flex;align-items:center;gap:6px;}
+.template-features li::before{content:'✓';color:var(--green);font-size:.75rem;font-weight:700;}
+.template-footer{display:flex;align-items:center;justify-content:space-between;}
+.price{font-family:'DM Serif Display',serif;font-size:1.4rem;}
+.price.free{color:var(--green);}
+.price sup{font-family:'Outfit',sans-serif;font-size:.75rem;vertical-align:super;}
+.btn-download{padding:9px 20px;border-radius:8px;font-size:.85rem;font-weight:600;cursor:pointer;font-family:'Outfit',sans-serif;transition:all .2s;}
+.btn-dl-free{background:var(--green-bg);border:1px solid rgba(78,203,141,0.25);color:var(--green);}
+.btn-dl-free:hover{background:var(--green);color:#0d0f14;}
+.btn-dl-paid{background:var(--gold);border:none;color:#0d0f14;}
+.btn-dl-paid:hover{background:var(--gold2);}
+
+/* LIBRARY */
+.library-header{padding:clamp(2.5rem,6vh,4.5rem) clamp(1.5rem,6vw,4rem) 2rem;}
+.library-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.2rem;padding:0 clamp(1.5rem,6vw,4rem) 4rem;}
+.lib-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.4rem;display:flex;align-items:center;gap:1rem;transition:border-color .2s;}
+.lib-card:hover{border-color:var(--border2);}
+.lib-icon{width:52px;height:52px;border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:1.5rem;}
+.lib-info{flex:1;min-width:0;}
+.lib-name{font-weight:600;font-size:.95rem;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.lib-date{font-size:.78rem;color:var(--text3);margin-bottom:8px;}
+.lib-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:5px;font-size:.73rem;font-weight:500;}
+.lib-actions{display:flex;gap:8px;flex-shrink:0;}
+.btn-icon{width:34px;height:34px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text2);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.9rem;transition:all .2s;}
+.btn-icon:hover{border-color:var(--gold-border);color:var(--gold);}
+
+/* COMMENT ÇA MARCHE */
+.how-hero{padding:clamp(4rem,10vh,7rem) clamp(1.5rem,6vw,4rem) clamp(3rem,6vh,5rem);text-align:center;}
+.steps-container{max-width:900px;margin:0 auto;padding:0 clamp(1.5rem,6vw,4rem) 5rem;}
+.step-block{display:grid;grid-template-columns:80px 1fr;gap:2rem;margin-bottom:3rem;align-items:flex-start;}
+.step-num{width:56px;height:56px;border-radius:50%;background:var(--gold-bg);border:1px solid var(--gold-border);display:flex;align-items:center;justify-content:center;font-family:'DM Serif Display',serif;font-size:1.5rem;color:var(--gold);flex-shrink:0;}
+.step-content{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.75rem;}
+.step-content h3{font-size:1.1rem;font-weight:600;margin-bottom:.5rem;color:var(--text);}
+.step-content p{font-size:.9rem;color:var(--text2);line-height:1.7;margin-bottom:.75rem;}
+.step-content .step-note{font-size:.82rem;color:var(--text3);background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:.75rem 1rem;display:flex;gap:.6rem;align-items:flex-start;}
+.step-connector{width:2px;height:2rem;background:var(--border);margin-left:27px;}
+.how-faq{max-width:800px;margin:0 auto;padding:0 clamp(1.5rem,6vw,4rem) 5rem;}
+.faq-item{border-bottom:1px solid var(--border);padding:1.25rem 0;}
+.faq-q{font-weight:600;font-size:.95rem;color:var(--text);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;}
+.faq-q span{color:var(--gold);font-size:1.1rem;transition:transform .2s;}
+.faq-a{font-size:.875rem;color:var(--text2);line-height:1.7;max-height:0;overflow:hidden;transition:max-height .3s,padding .3s;}
+.faq-item.open .faq-a{max-height:200px;padding-top:.75rem;}
+.faq-item.open .faq-q span{transform:rotate(45deg);}
+
+/* CONTACT */
+.contact-layout{display:grid;grid-template-columns:1fr 1.4fr;gap:4rem;max-width:1000px;margin:0 auto;padding:clamp(3rem,8vh,6rem) clamp(1.5rem,6vw,4rem);}
+@media(max-width:700px){.contact-layout{grid-template-columns:1fr;gap:2rem;}}
+.contact-info h2{font-family:'DM Serif Display',serif;font-size:2.2rem;margin-bottom:1rem;}
+.contact-info h2 em{font-style:italic;color:var(--gold);}
+.contact-info p{color:var(--text2);line-height:1.7;font-size:.9rem;margin-bottom:2rem;}
+.contact-item{display:flex;align-items:center;gap:.8rem;margin-bottom:1.2rem;}
+.contact-icon{width:36px;height:36px;background:var(--gold-bg);border:1px solid var(--gold-border);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.95rem;flex-shrink:0;}
+.contact-item-text{font-size:.875rem;color:var(--text2);}
+.contact-item-text strong{display:block;color:var(--text);font-size:.82rem;font-weight:600;margin-bottom:1px;}
+.contact-form-box{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:2rem;}
+.contact-form-box h3{font-size:1.15rem;font-weight:600;margin-bottom:.3rem;}
+.contact-form-box p{font-size:.83rem;color:var(--text3);margin-bottom:1.5rem;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+@media(max-width:500px){.form-row{grid-template-columns:1fr;}}
+
+/* MODALS */
+.modal-overlay{display:none;position:fixed;inset:0;z-index:200;background:rgba(0,0,0,0.7);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:1rem;}
+.modal-overlay.open{display:flex;}
+.modal{background:var(--bg2);border:1px solid var(--border2);border-radius:var(--radius-lg);padding:2.5rem;width:100%;max-width:480px;box-shadow:var(--shadow-lg);position:relative;animation:modal-in .25s ease;}
+@keyframes modal-in{from{opacity:0;transform:scale(.95) translateY(8px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.modal-close{position:absolute;top:1.25rem;right:1.25rem;width:30px;height:30px;border-radius:8px;background:var(--surface);border:1px solid var(--border);color:var(--text2);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1rem;transition:all .2s;}
+.modal-close:hover{border-color:var(--red);color:var(--red);}
+.modal-icon{font-size:2.5rem;margin-bottom:1.25rem;display:block;}
+.modal-title{font-family:'DM Serif Display',serif;font-size:1.6rem;color:var(--text);margin-bottom:.5rem;}
+.modal-sub{font-size:.88rem;color:var(--text2);margin-bottom:1.8rem;line-height:1.6;}
+.form-group{margin-bottom:1rem;}
+.form-label{display:block;font-size:.82rem;font-weight:500;color:var(--text2);margin-bottom:6px;}
+.form-input{width:100%;padding:11px 14px;border-radius:8px;background:var(--bg3);border:1px solid var(--border);color:var(--text);font-size:.9rem;font-family:'Outfit',sans-serif;transition:border-color .2s;outline:none;}
+.form-input:focus{border-color:var(--gold-border);}
+.form-input::placeholder{color:var(--text3);}
+textarea.form-input{resize:vertical;min-height:110px;}
+.btn-full{width:100%;padding:13px;border-radius:9px;font-size:.95rem;font-weight:600;cursor:pointer;transition:all .2s;font-family:'Outfit',sans-serif;margin-top:.5rem;}
+.modal-divider{display:flex;align-items:center;gap:1rem;margin:1rem 0;}
+.modal-divider span{font-size:.78rem;color:var(--text3);white-space:nowrap;}
+.modal-divider::before,.modal-divider::after{content:'';flex:1;height:1px;background:var(--border);}
+.modal-footer-link{text-align:center;font-size:.83rem;color:var(--text3);margin-top:1.2rem;}
+.modal-footer-link a{color:var(--gold);cursor:pointer;text-decoration:none;}
+.modal-footer-link a:hover{text-decoration:underline;}
+.form-error{font-size:.8rem;color:var(--red);margin-top:4px;display:none;}
+.form-error.show{display:block;}
+
+/* PAYPAL AREA */
+.paypal-box{border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;display:flex;align-items:flex-start;gap:1rem;margin-bottom:1.25rem;}
+.paypal-logo{font-size:1rem;font-weight:700;letter-spacing:-.04em;font-family:'Outfit',sans-serif;}
+.paypal-logo .pp1{color:#003087;} .paypal-logo .pp2{color:#009cde;}
+.order-summary{background:var(--bg3);border-radius:var(--radius);padding:1rem 1.2rem;margin-bottom:1.25rem;}
+.order-row{display:flex;justify-content:space-between;font-size:.87rem;padding:5px 0;}
+.order-row:last-child{padding-top:10px;margin-top:5px;border-top:1px solid var(--border);font-weight:600;color:var(--text);}
+.order-row span{color:var(--text2);}
+#paypal-button-container{margin-top:1rem;}
+
+/* SPINNER */
+.spinner{display:inline-block;width:20px;height:20px;border:2px solid var(--border2);border-top-color:var(--gold);border-radius:50%;animation:spin .7s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* SUCCESS */
+.success-box{text-align:center;padding:1.5rem;background:var(--green-bg);border:1px solid rgba(78,203,141,0.2);border-radius:var(--radius);margin:1rem 0;}
+.success-box p{font-size:.88rem;color:var(--green);line-height:1.6;}
+
+/* TOAST */
+#toast{position:fixed;bottom:2rem;right:2rem;z-index:999;background:var(--surface);border:1px solid var(--border2);border-radius:10px;padding:14px 20px;font-size:.875rem;color:var(--text);box-shadow:var(--shadow);transform:translateY(20px);opacity:0;transition:all .3s;pointer-events:none;max-width:320px;}
+#toast.show{transform:translateY(0);opacity:1;}
+#toast.success{border-left:3px solid var(--green);}
+#toast.error{border-left:3px solid var(--red);}
+
+/* LOADING */
+.page-loader{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:999;transition:opacity .4s;}
+.page-loader.hide{opacity:0;pointer-events:none;}
+
+/* PREVIEW MOCKS */
+.prev-saas{background:linear-gradient(135deg,#0a0a1a,#1a1240);}
+.prev-portfolio{background:linear-gradient(135deg,#1a0d0d,#3d1a2e);}
+.prev-ecommerce{background:linear-gradient(135deg,#0d1a0d,#1a3d1a);}
+.prev-blog{background:linear-gradient(135deg,#1a1408,#3d2e0a);}
+.prev-agency{background:linear-gradient(135deg,#0d0d1a,#1a1a3d);}
+.prev-landing{background:linear-gradient(135deg,#0d1a1a,#0a3333);}
+.mock-browser{width:calc(100% - 2rem);margin:1rem auto 0;background:rgba(255,255,255,0.06);border-radius:6px 6px 0 0;overflow:hidden;border:1px solid rgba(255,255,255,0.1);}
+.mock-bar{height:22px;background:rgba(255,255,255,0.08);display:flex;align-items:center;gap:5px;padding:0 10px;}
+.mock-dot{width:7px;height:7px;border-radius:50%;}
+.mock-content{padding:1rem;display:flex;flex-direction:column;gap:6px;}
+.mock-line{height:6px;border-radius:3px;background:rgba(255,255,255,0.18);}
+.mock-line.short{width:60%}.mock-line.shorter{width:40%}
+.mock-btn-preview{width:60px;height:16px;background:rgba(232,169,77,0.5);border-radius:3px;}
+
+/* EMPTY STATE */
+.empty-state{text-align:center;padding:5rem 2rem;color:var(--text3);}
+.empty-state .ei{font-size:3rem;margin-bottom:1rem;opacity:.5;}
+.empty-state h3{font-size:1.1rem;color:var(--text2);margin-bottom:.5rem;}
+.empty-state p{font-size:.875rem;line-height:1.6;margin-bottom:1.5rem;}
+
+/* TABS */
+.tabs{display:flex;border-bottom:1px solid var(--border);margin-bottom:2rem;}
+.tab-btn{padding:10px 20px;font-size:.88rem;font-weight:500;cursor:pointer;color:var(--text3);background:none;border:none;border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .2s;font-family:'Outfit',sans-serif;}
+.tab-btn.active{color:var(--gold);border-bottom-color:var(--gold);}
+.tab-btn:hover:not(.active){color:var(--text2);}
+
+/* SEARCH */
+.search-wrap{position:relative;}
+.search-input{padding:10px 16px 10px 38px;background:var(--surface);border:1px solid var(--border);border-radius:9px;color:var(--text);font-size:.88rem;font-family:'Outfit',sans-serif;outline:none;width:220px;transition:border-color .2s,width .3s;}
+.search-input:focus{border-color:var(--gold-border);width:280px;}
+.search-icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--text3);font-size:.85rem;}
+
+/* VERIFY EMAIL BANNER */
+.verify-banner{background:rgba(91,156,246,0.1);border-bottom:1px solid rgba(91,156,246,0.2);padding:.7rem clamp(1.5rem,5vw,3rem);display:flex;align-items:center;gap:.75rem;font-size:.83rem;color:var(--blue);}
+.verify-banner strong{font-weight:600;}
+.verify-banner button{margin-left:auto;font-size:.78rem;padding:4px 12px;border-radius:6px;background:var(--blue-bg);border:1px solid rgba(91,156,246,0.3);color:var(--blue);cursor:pointer;font-family:'Outfit',sans-serif;transition:all .2s;}
+.verify-banner button:hover{background:var(--blue);color:#0d0f14;}
+
+footer{border-top:1px solid var(--border);padding:2rem clamp(1.5rem,6vw,4rem);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;color:var(--text3);font-size:.82rem;}
+footer a{color:var(--text3);text-decoration:none;}
+footer a:hover{color:var(--gold);}
+.footer-logo{font-family:'DM Serif Display',serif;font-size:1.1rem;color:var(--text2);}
+.footer-logo span{color:var(--gold);}
+@media(max-width:640px){.nav-links{display:none;}}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div class="page-loader" id="page-loader">
+  <div style="text-align:center">
+    <div style="font-family:'DM Serif Display',serif;font-size:1.8rem;color:var(--text);">Template<span style="color:var(--gold)">Shop</span></div>
+    <div class="spinner" style="margin:1rem auto 0;"></div>
+  </div>
+</div>
+
+<!-- VERIFY BANNER -->
+<div id="verify-banner" style="display:none; padding-top:64px;">
+  <div class="verify-banner">
+    <span>📧</span>
+    <span><strong>Vérifiez votre email</strong> — Un lien de confirmation a été envoyé à <span id="verify-email-txt"></span></span>
+    <button onclick="resendVerification()">Renvoyer</button>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo" onclick="navigate('home')">Template<span>Shop</span></div>
+  <div class="nav-links">
+    <button class="nav-link active" id="nav-home" onclick="navigate('home')">Accueil</button>
+    <button class="nav-link" id="nav-templates" onclick="navigate('templates')">Templates</button>
+    <button class="nav-link" id="nav-how" onclick="navigate('how')">Comment ça marche</button>
+    <button class="nav-link" id="nav-contact" onclick="navigate('contact')">Contact</button>
+    <button class="nav-link" id="nav-library" onclick="navigate('library')">Bibliothèque</button>
+  </div>
+  <div class="nav-actions" id="nav-actions">
+    <button class="btn-sm btn-ghost" onclick="openModal('modal-login')">Se connecter</button>
+    <button class="btn-sm btn-primary" onclick="openModal('modal-register')">S'inscrire</button>
+  </div>
+</nav>
+
+<!-- ═══ PAGE : ACCUEIL ═══ -->
+<div class="page active" id="page-home">
+  <section class="hero">
+    <div class="hero-badge">✦ HTML · CSS · JS · Prêts à l'emploi</div>
+    <h1>Des templates web <em>élégants</em>,<br>prêts en quelques secondes</h1>
+    <p>Téléchargez gratuitement ou achetez des modèles professionnels — propres, rapides, entièrement modifiables.</p>
+    <div class="hero-ctas">
+      <button class="btn-lg btn-gold" onclick="navigate('templates')">Explorer les templates</button>
+      <button class="btn-lg btn-outline" onclick="navigate('how')">Comment ça marche</button>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-val">40+</div><div class="stat-label">Templates disponibles</div></div>
+      <div><div class="stat-val">8<span style="color:var(--gold)">k</span></div><div class="stat-label">Téléchargements</div></div>
+      <div><div class="stat-val">100%</div><div class="stat-label">Code source inclus</div></div>
+      <div><div class="stat-val">4.9 ★</div><div class="stat-label">Note moyenne</div></div>
+    </div>
+  </section>
+  <section class="section" style="background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+    <div style="text-align:center;max-width:560px;margin:0 auto;">
+      <div class="section-label">Pourquoi TemplateShop ?</div>
+      <h2 class="section-title">Tout ce qu'il faut pour <em>démarrer vite</em></h2>
+    </div>
+    <div class="features-grid" style="max-width:1100px;margin:3rem auto 0;">
+      <div class="feature-card"><div class="feature-icon">⚡</div><h3>Prêt en 2 minutes</h3><p>Téléchargez, décompressez, personnalisez. Aucune dépendance, aucun framework requis.</p></div>
+      <div class="feature-card"><div class="feature-icon">📦</div><h3>Livraison automatique</h3><p>Recevez instantanément le lien de téléchargement par email après chaque achat ou inscription.</p></div>
+      <div class="feature-card"><div class="feature-icon">🔒</div><h3>Paiement sécurisé</h3><p>Transactions vérifiées via PayPal. Pas de stockage de données bancaires, aucun risque.</p></div>
+      <div class="feature-card"><div class="feature-icon">📚</div><h3>Bibliothèque personnelle</h3><p>Retrouvez tous vos templates sur n'importe quel appareil grâce à votre compte.</p></div>
+      <div class="feature-card"><div class="feature-icon">📱</div><h3>100% Responsive</h3><p>Chaque template est optimisé pour mobile, tablette et desktop dès la livraison.</p></div>
+      <div class="feature-card"><div class="feature-icon">✏️</div><h3>Facilement modifiable</h3><p>Code commenté, variables CSS centralisées pour une personnalisation rapide.</p></div>
+    </div>
+  </section>
+  <section class="section" style="max-width:1200px;margin:0 auto;padding-bottom:0;">
+    <div class="section-label">En vedette</div>
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
+      <h2 class="section-title">Templates <em>populaires</em></h2>
+      <button class="btn-sm btn-outline" onclick="navigate('templates')">Voir tout →</button>
+    </div>
+  </section>
+  <div style="max-width:1200px;margin:0 auto;"><div class="templates-grid" id="featured-grid"></div></div>
+  <footer>
+    <div class="footer-logo">Template<span>Shop</span></div>
+    <div style="display:flex;gap:2rem;flex-wrap:wrap;">
+      <a href="#" onclick="navigate('how')">Comment ça marche</a>
+      <a href="#" onclick="navigate('contact')">Contact</a>
+      <a href="#">CGV</a>
+    </div>
+    <span>© 2025 TemplateShop</span>
+  </footer>
+</div>
+
+<!-- ═══ PAGE : TEMPLATES ═══ -->
+<div class="page" id="page-templates">
+  <div class="templates-header">
+    <div>
+      <div class="section-label">Catalogue</div>
+      <h2 class="section-title">Tous les <em>templates</em></h2>
+    </div>
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input class="search-input" type="text" placeholder="Rechercher..." id="search-input" oninput="renderAllTemplates()">
+    </div>
+  </div>
+  <div class="filters" id="filter-bar">
+    <button class="filter-btn active" onclick="setFilter('all',this)">Tous</button>
+    <button class="filter-btn" onclick="setFilter('free',this)">Gratuits</button>
+    <button class="filter-btn" onclick="setFilter('paid',this)">Payants</button>
+    <button class="filter-btn" onclick="setFilter('landing',this)">Landing</button>
+    <button class="filter-btn" onclick="setFilter('portfolio',this)">Portfolio</button>
+    <button class="filter-btn" onclick="setFilter('saas',this)">SaaS</button>
+    <button class="filter-btn" onclick="setFilter('ecommerce',this)">E-commerce</button>
+    <button class="filter-btn" onclick="setFilter('blog',this)">Blog</button>
+  </div>
+  <div class="templates-grid" id="all-templates-grid"></div>
+  <footer><div class="footer-logo">Template<span>Shop</span></div><span>© 2025 TemplateShop</span></footer>
+</div>
+
+<!-- ═══ PAGE : BIBLIOTHÈQUE ═══ -->
+<div class="page" id="page-library">
+  <div class="library-header">
+    <div class="section-label">Mon compte</div>
+    <h2 class="section-title">Ma <em>bibliothèque</em></h2>
+    <p style="color:var(--text2);font-size:.9rem;margin-top:.4rem;" id="lib-subtitle">Tous vos templates, disponibles sur tous vos appareils.</p>
+  </div>
+  <div style="padding:0 clamp(1.5rem,6vw,4rem) 1rem;">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="setLibTab('all',this)">Tout</button>
+      <button class="tab-btn" onclick="setLibTab('free',this)">Gratuits</button>
+      <button class="tab-btn" onclick="setLibTab('paid',this)">Achetés</button>
+    </div>
+  </div>
+  <div class="library-grid" id="library-grid"></div>
+  <footer><div class="footer-logo">Template<span>Shop</span></div><span>© 2025 TemplateShop</span></footer>
+</div>
+
+<!-- ═══ PAGE : COMMENT ÇA MARCHE ═══ -->
+<div class="page" id="page-how">
+  <div class="how-hero">
+    <div class="section-label">Guide complet</div>
+    <h1 style="font-family:'DM Serif Display',serif;font-size:clamp(2rem,5vw,3.5rem);color:var(--text);margin-bottom:1rem;line-height:1.1;">Comment ça <em style="font-style:italic;color:var(--gold)">marche</em> ?</h1>
+    <p style="color:var(--text2);max-width:520px;margin:0 auto;font-weight:300;line-height:1.7;">De la découverte du template à son déploiement sur votre serveur, voici chaque étape en détail.</p>
+  </div>
+
+  <div class="steps-container">
+    <div class="section-label" style="margin-bottom:2rem;">Téléchargement gratuit</div>
+
+    <div class="step-block">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <h3>Choisissez un template gratuit</h3>
+        <p>Parcourez le catalogue, filtrez par catégorie. Chaque template affiche un aperçu, une liste de fonctionnalités et sa licence (gratuit ou payant).</p>
+        <div class="step-note">💡 Les templates gratuits sont accessibles sans paiement, mais vous devez fournir une adresse email valide pour recevoir le lien de téléchargement.</div>
+      </div>
+    </div>
+    <div class="step-connector"></div>
+    <div class="step-block">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <h3>Entrez votre adresse email</h3>
+        <p>Un formulaire apparaît. Renseignez votre email — si vous êtes connecté à votre compte, il est prérempli automatiquement.</p>
+        <div class="step-note">🔒 Votre email ne sera jamais revendu ni utilisé à des fins commerciales. Désabonnement en 1 clic dans chaque email.</div>
+      </div>
+    </div>
+    <div class="step-connector"></div>
+    <div class="step-block">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <h3>Recevez le lien par email</h3>
+        <p>En quelques secondes, un email automatique vous est envoyé avec un <strong style="color:var(--text)">lien de téléchargement sécurisé</strong> valable 48h. Le fichier <code style="background:var(--bg3);padding:2px 6px;border-radius:4px;font-size:.85em;">.zip</code> contient tous les fichiers du template (HTML, CSS, JS, images).</p>
+        <div class="step-note">📁 Décompressez le zip, ouvrez <code style="background:var(--bg3);padding:2px 6px;border-radius:4px;font-size:.85em;">index.html</code> dans votre navigateur ou mettez en ligne sur n'importe quel hébergeur.</div>
+      </div>
+    </div>
+
+    <div class="section-label" style="margin:3rem 0 2rem;">Achat d'un template payant</div>
+
+    <div class="step-block">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <h3>Cliquez sur "Acheter"</h3>
+        <p>Un récapitulatif de commande s'affiche avec le nom du template, la licence incluse et le prix total TTC.</p>
+      </div>
+    </div>
+    <div class="step-connector"></div>
+    <div class="step-block">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <h3>Paiement sécurisé via PayPal</h3>
+        <p>Vous pouvez payer avec votre compte PayPal <strong style="color:var(--text)">ou directement par carte bancaire</strong> (Visa, Mastercard, American Express) sans avoir de compte PayPal.</p>
+        <div class="step-note">🔐 Vos données bancaires ne transitent jamais par nos serveurs. Tout est géré par PayPal, certifié PCI-DSS niveau 1.</div>
+      </div>
+    </div>
+    <div class="step-connector"></div>
+    <div class="step-block">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <h3>Vérification automatique du paiement</h3>
+        <p>Dès la confirmation PayPal, notre système reçoit une notification instantanée (webhook IPN) et vérifie que la transaction est bien validée avant de déclencher la livraison.</p>
+        <div class="step-note">✅ Ce processus prend moins de 3 secondes. Si un problème survient, le template est tout de même ajouté à votre bibliothèque manuellement sous 24h.</div>
+      </div>
+    </div>
+    <div class="step-connector"></div>
+    <div class="step-block">
+      <div class="step-num">4</div>
+      <div class="step-content">
+        <h3>Email de confirmation + lien de téléchargement</h3>
+        <p>Vous recevez automatiquement un email récapitulatif avec le lien pour télécharger votre template. Ce lien est <strong style="color:var(--text)">permanent</strong> — vous pouvez re-télécharger à tout moment depuis votre bibliothèque.</p>
+      </div>
+    </div>
+
+    <div class="section-label" style="margin:3rem 0 2rem;">Votre compte & bibliothèque</div>
+
+    <div class="step-block">
+      <div class="step-num" style="font-size:1.1rem;">👤</div>
+      <div class="step-content">
+        <h3>Créez votre compte gratuit</h3>
+        <p>Un compte vous permet de retrouver tous vos templates sur n'importe quel appareil, de re-télécharger à tout moment et de recevoir des emails de mise à jour quand un template évolue.</p>
+        <div class="step-note">🔑 Inscription rapide avec email + mot de passe. Un email de confirmation vous est envoyé pour valider votre adresse.</div>
+      </div>
+    </div>
+    <div class="step-connector"></div>
+    <div class="step-block">
+      <div class="step-num" style="font-size:1.1rem;">📚</div>
+      <div class="step-content">
+        <h3>Bibliothèque cross-device</h3>
+        <p>Connectez-vous depuis votre PC, votre mobile ou n'importe quel navigateur — votre bibliothèque et vos achats sont synchronisés en temps réel.</p>
+        <div class="step-note">☁️ Vos données sont stockées de façon sécurisée dans le cloud. Vous ne perdrez jamais l'accès à vos templates achetés.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="how-faq" style="margin-top:2rem;">
+    <div class="section-label" style="margin-bottom:1.5rem;">Questions fréquentes</div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Puis-je utiliser les templates pour des clients ? <span>+</span></div>
+      <div class="faq-a">Oui. La licence standard vous permet d'utiliser chaque template pour un projet client final. Pour plusieurs projets, il vous faudra acheter le template autant de fois ou nous contacter pour une licence multi-projets.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Les templates sont-ils vraiment modifiables sans connaissance avancée ? <span>+</span></div>
+      <div class="faq-a">Absolument. Chaque template est livré avec un fichier README.md qui explique comment changer les couleurs, les textes, les images et la structure. Les variables CSS sont centralisées en tête de fichier pour une modification en 5 minutes.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Je n'ai pas reçu mon email de téléchargement, que faire ? <span>+</span></div>
+      <div class="faq-a">Vérifiez d'abord vos spams. Si rien, connectez-vous à votre bibliothèque et cliquez sur "Renvoyer email" à côté du template concerné. Si le problème persiste, utilisez la page Contact pour nous joindre.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Puis-je obtenir un remboursement ? <span>+</span></div>
+      <div class="faq-a">Oui, nous appliquons une politique de remboursement de 30 jours. Si le template ne correspond pas à la description ou présente un bug majeur non résolu, contactez-nous et nous vous remboursons intégralement via PayPal.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Les templates reçoivent-ils des mises à jour ? <span>+</span></div>
+      <div class="faq-a">Oui. Si vous avez un compte, vous recevrez un email lorsque des mises à jour importantes sont disponibles pour les templates que vous possédez. Les mises à jour sont toujours gratuites pour les acheteurs.</div>
+    </div>
+  </div>
+  <footer><div class="footer-logo">Template<span>Shop</span></div><span>© 2025 TemplateShop</span></footer>
+</div>
+
+<!-- ═══ PAGE : CONTACT ═══ -->
+<div class="page" id="page-contact">
+  <div style="padding:clamp(2.5rem,6vh,4rem) clamp(1.5rem,6vw,4rem) 0;text-align:center;max-width:600px;margin:0 auto;">
+    <div class="section-label">Support & questions</div>
+    <h2 class="section-title">Nous <em>contacter</em></h2>
+    <p style="color:var(--text2);font-weight:300;line-height:1.7;">Une question, un problème technique, une demande de licence particulière ? Nous répondons en moins de 24h.</p>
+  </div>
+  <div class="contact-layout">
+    <div class="contact-info">
+      <div class="contact-item">
+        <div class="contact-icon">📧</div>
+        <div class="contact-item-text"><strong>Email</strong>contact@templateshop.fr</div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">⏱</div>
+        <div class="contact-item-text"><strong>Délai de réponse</strong>Moins de 24h (jours ouvrés)</div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🕐</div>
+        <div class="contact-item-text"><strong>Horaires</strong>Lun–Ven, 9h–18h (CET)</div>
+      </div>
+      <div style="margin-top:2rem;padding:1.25rem;background:var(--gold-bg);border:1px solid var(--gold-border);border-radius:var(--radius);">
+        <div style="font-size:.85rem;color:var(--gold);font-weight:600;margin-bottom:.4rem;">💡 Avant de nous contacter</div>
+        <div style="font-size:.82rem;color:var(--text2);line-height:1.6;">Consultez la page <a onclick="navigate('how')" style="color:var(--gold);cursor:pointer;">Comment ça marche</a> et la section FAQ — votre réponse s'y trouve peut-être déjà.</div>
+      </div>
+    </div>
+    <div class="contact-form-box">
+      <h3>Envoyer un message</h3>
+      <p>Décrivez votre demande en détail, nous vous répondrons rapidement.</p>
+      <div id="contact-form-content">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Prénom *</label>
+            <input class="form-input" type="text" id="c-name" placeholder="Jean">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email *</label>
+            <input class="form-input" type="email" id="c-email" placeholder="jean@email.com">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Sujet *</label>
+          <select class="form-input" id="c-subject">
+            <option value="">Choisir un sujet…</option>
+            <option>Problème de téléchargement</option>
+            <option>Question sur un template</option>
+            <option>Remboursement</option>
+            <option>Licence multi-projets</option>
+            <option>Bug ou erreur technique</option>
+            <option>Autre demande</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Message *</label>
+          <textarea class="form-input" id="c-message" placeholder="Décrivez votre demande en détail…" style="min-height:130px;"></textarea>
+        </div>
+        <button class="btn-full btn-gold" onclick="submitContact()" id="contact-submit-btn">Envoyer le message →</button>
+      </div>
+      <div id="contact-success" style="display:none;">
+        <div class="success-box" style="margin-top:.5rem;">
+          <p>✅ <strong>Message envoyé !</strong><br>Nous vous répondrons sous 24h à l'adresse indiquée.</p>
+        </div>
+        <button class="btn-full btn-outline" style="margin-top:1rem;" onclick="resetContact()">Envoyer un autre message</button>
+      </div>
+    </div>
+  </div>
+  <footer><div class="footer-logo">Template<span>Shop</span></div><span>© 2025 TemplateShop</span></footer>
+</div>
+
+<!-- ═══ MODAL : FREE DOWNLOAD ═══ -->
+<div class="modal-overlay" id="modal-free">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('modal-free')">✕</button>
+    <span class="modal-icon">📥</span>
+    <h2 class="modal-title" id="free-modal-title">Téléchargement gratuit</h2>
+    <p class="modal-sub">Entrez votre email pour recevoir instantanément le lien de téléchargement.</p>
+    <div id="free-form">
+      <div class="form-group">
+        <label class="form-label">Adresse email *</label>
+        <input class="form-input" type="email" id="free-email" placeholder="votre@email.com">
+        <div class="form-error" id="free-email-error">Email invalide.</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Prénom (optionnel)</label>
+        <input class="form-input" type="text" id="free-name" placeholder="Jean">
+      </div>
+      <button class="btn-full btn-gold" onclick="submitFreeDownload()" id="free-submit-btn">Recevoir le lien par email →</button>
+      <p style="font-size:.78rem;color:var(--text3);margin-top:.75rem;text-align:center;">Votre email ne sera jamais partagé. Désabonnement en 1 clic.</p>
+    </div>
+    <div id="free-success" style="display:none;">
+      <div class="success-box"><p>✅ <strong>Email envoyé !</strong><br>Vérifiez votre boîte mail (et vos spams). Le lien est valable 48h.</p></div>
+      <button class="btn-full btn-outline" style="margin-top:1rem;" onclick="closeModal('modal-free')">Fermer</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ MODAL : PURCHASE ═══ -->
+<div class="modal-overlay" id="modal-buy">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('modal-buy')">✕</button>
+    <span class="modal-icon">🛒</span>
+    <h2 class="modal-title" id="buy-modal-title">Acheter ce template</h2>
+    <p class="modal-sub">Paiement sécurisé via PayPal. Lien envoyé automatiquement après confirmation.</p>
+    <div class="order-summary">
+      <div class="order-row"><span>Template</span><span id="buy-name-display">—</span></div>
+      <div class="order-row"><span>Licence</span><span style="color:var(--text3);font-size:.8rem;">usage illimité – 1 projet</span></div>
+      <div class="order-row"><span>Total TTC</span><strong id="buy-price-display">—</strong></div>
+    </div>
+    <div id="buy-email-area">
+      <div class="form-group">
+        <label class="form-label">Email de confirmation *</label>
+        <input class="form-input" type="email" id="buy-email" placeholder="votre@email.com">
+        <div class="form-error" id="buy-email-error">Email invalide.</div>
+      </div>
+    </div>
+    <div id="paypal-button-container"></div>
+    <div id="buy-processing" style="display:none;text-align:center;padding:1.5rem 0;">
+      <div style="font-size:2rem;margin-bottom:1rem;">⏳</div>
+      <p style="color:var(--text2);font-size:.9rem;">Vérification du paiement PayPal…</p>
+      <div style="margin-top:1rem;height:4px;background:var(--border);border-radius:2px;overflow:hidden;">
+        <div id="buy-progress" style="height:100%;background:var(--gold);width:0%;transition:width 2.5s;"></div>
+      </div>
+    </div>
+    <div id="buy-success" style="display:none;">
+      <div class="success-box"><p>✅ <strong>Paiement confirmé !</strong><br>Un email avec votre lien de téléchargement vient d'être envoyé. Le template est dans votre bibliothèque.</p></div>
+      <button class="btn-full btn-outline" style="margin-top:1rem;" onclick="closeModal('modal-buy');navigate('library')">Voir ma bibliothèque →</button>
+    </div>
+    <p style="font-size:.75rem;color:var(--text3);text-align:center;margin-top:.75rem;">🔐 SSL · PayPal Webhooks · Vérification automatique IPN</p>
+  </div>
+</div>
+
+<!-- ═══ MODAL : LOGIN ═══ -->
+<div class="modal-overlay" id="modal-login">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('modal-login')">✕</button>
+    <span class="modal-icon">👤</span>
+    <h2 class="modal-title">Se connecter</h2>
+    <p class="modal-sub">Retrouvez tous vos templates dans votre bibliothèque, sur tous vos appareils.</p>
+    <div class="form-group">
+      <label class="form-label">Email</label>
+      <input class="form-input" type="email" id="login-email" placeholder="votre@email.com">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Mot de passe</label>
+      <input class="form-input" type="password" id="login-password" placeholder="••••••••">
+    </div>
+    <div class="form-error" id="login-error" style="margin-bottom:.5rem;"></div>
+    <button class="btn-full btn-gold" onclick="doLogin()" id="login-btn">Se connecter</button>
+    <div style="text-align:center;margin-top:.8rem;">
+      <a style="font-size:.8rem;color:var(--text3);cursor:pointer;" onclick="doForgotPassword()">Mot de passe oublié ?</a>
+    </div>
+    <div class="modal-footer-link" style="margin-top:.8rem;">Pas encore de compte ? <a onclick="closeModal('modal-login');openModal('modal-register')">S'inscrire gratuitement</a></div>
+  </div>
+</div>
+
+<!-- ═══ MODAL : REGISTER ═══ -->
+<div class="modal-overlay" id="modal-register">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('modal-register')">✕</button>
+    <span class="modal-icon">✨</span>
+    <h2 class="modal-title">Créer un compte</h2>
+    <p class="modal-sub">Bibliothèque personnelle, accès sur tous vos appareils, re-téléchargement illimité.</p>
+    <div class="form-group">
+      <label class="form-label">Prénom</label>
+      <input class="form-input" type="text" id="reg-name" placeholder="Jean">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Email</label>
+      <input class="form-input" type="email" id="reg-email" placeholder="votre@email.com">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Mot de passe (min. 8 caractères)</label>
+      <input class="form-input" type="password" id="reg-password" placeholder="••••••••">
+    </div>
+    <div class="form-error" id="register-error" style="margin-bottom:.5rem;"></div>
+    <button class="btn-full btn-gold" onclick="doRegister()" id="register-btn">Créer mon compte gratuit</button>
+    <div class="modal-footer-link">Déjà un compte ? <a onclick="closeModal('modal-register');openModal('modal-login')">Se connecter</a></div>
+  </div>
+</div>
+
+<!-- ═══ MODAL : DETAIL ═══ -->
+<div class="modal-overlay" id="modal-detail">
+  <div class="modal" style="max-width:560px;">
+    <button class="modal-close" onclick="closeModal('modal-detail')">✕</button>
+    <div id="detail-preview-mini" style="height:160px;border-radius:10px;overflow:hidden;margin-bottom:1.5rem;display:flex;align-items:center;justify-content:center;font-size:4rem;"></div>
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
+      <div><div class="template-tags" id="detail-tags"></div><h2 class="modal-title" id="detail-name"></h2></div>
+      <div class="price" id="detail-price" style="font-size:2rem;"></div>
+    </div>
+    <p style="color:var(--text2);font-size:.9rem;margin:.75rem 0 1rem;line-height:1.65;" id="detail-desc"></p>
+    <h4 style="font-size:.83rem;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.75rem;">Fonctionnalités incluses</h4>
+    <ul class="template-features" id="detail-features" style="margin-bottom:1.5rem;"></ul>
+    <button class="btn-full btn-gold" id="detail-action" style="font-size:1rem;"></button>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+// ════════════════════════════════════════════
+//  SUPABASE INIT
+// ════════════════════════════════════════════
+let sb;
+try {
+  sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
+} catch(e) {
+  console.warn('Supabase non configuré — mode démo actif');
+}
+
+// ════════════════════════════════════════════
+//  TEMPLATES DATA
+// ════════════════════════════════════════════
+const templates = [
+  {id:'t1',name:'Horizon SaaS',category:'saas',free:false,price:19,previewClass:'prev-saas',emoji:'🚀',desc:'Template SaaS moderne avec hero animé, tableau de prix, section fonctionnalités et FAQ.',features:['Page d\'accueil complète','3 plans tarifaires','Section témoignages','FAQ accordéon','CTA newsletter','Responsive mobile'],tag:'SaaS'},
+  {id:'t2',name:'Minimal Portfolio',category:'portfolio',free:true,price:0,previewClass:'prev-portfolio',emoji:'🎨',desc:'Portfolio élégant pour créatifs, designers et développeurs. Galerie de projets, formulaire de contact.',features:['Section à propos','Grille de projets','Formulaire contact','Animation au scroll','Mode sombre','Responsive'],tag:'Portfolio'},
+  {id:'t3',name:'ShopKit E-commerce',category:'ecommerce',free:false,price:29,previewClass:'prev-ecommerce',emoji:'🛍️',desc:'Boutique en ligne clé en main avec catalogue produits, panier JS, page checkout.',features:['Catalogue produits','Panier interactif JS','Filtres et recherche','Page produit détaillée','Checkout simplifié','Mobile-first'],tag:'E-commerce'},
+  {id:'t4',name:'Chronicle Blog',category:'blog',free:true,price:0,previewClass:'prev-blog',emoji:'📝',desc:'Blog minimaliste aux typographies soignées. Archives, catégories et newsletter intégrés.',features:['Page d\'accueil magazine','Articles avec sidebar','Catégories & tags','Barre de lecture','Formulaire newsletter','SEO-friendly HTML'],tag:'Blog'},
+  {id:'t5',name:'Volt Agency',category:'landing',free:false,price:24,previewClass:'prev-agency',emoji:'⚡',desc:'Site d\'agence créative avec animations CSS impressionnantes, équipe, références clients.',features:['Hero avec vidéo bg','Services en grille','Équipe avec hover','Logos clients','Timeline projets','Animations scroll'],tag:'Agence'},
+  {id:'t6',name:'LaunchPad',category:'landing',free:false,price:14,previewClass:'prev-landing',emoji:'🎯',desc:'Landing page de conversion optimisée. Compteur urgence, social proof et CTA multiples.',features:['Hero split-screen','Compteur d\'urgence','Badges social proof','Section bénéfices','Formulaire inline','Analytics-ready'],tag:'Landing'},
+  {id:'t7',name:'Nexus Dashboard',category:'saas',free:false,price:39,previewClass:'prev-saas',emoji:'📊',desc:'Interface admin complète avec sidebar navigation, métriques, graphiques et gestion utilisateurs.',features:['Sidebar collapsable','Graphiques Chart.js','Tables triables','Modaux & drawers','Mode clair/sombre','100% CSS custom'],tag:'SaaS'},
+  {id:'t8',name:'Folio Creative',category:'portfolio',free:true,price:0,previewClass:'prev-portfolio',emoji:'🖼️',desc:'Portfolio créatif avec galerie masonry, parallaxe et présentation immersive.',features:['Galerie Masonry','Parallaxe CSS','Lightbox natif','Section CV timeline','Liens sociaux','Responsive'],tag:'Portfolio'}
+];
+
+// ════════════════════════════════════════════
+//  STATE
+// ════════════════════════════════════════════
+let currentUser = null;
+let userLibrary = [];
+let currentTemplate = null;
+let currentFilter = 'all';
+let libTabFilter = 'all';
+let paypalLoaded = false;
+
+// ════════════════════════════════════════════
+//  INIT — écoute session Supabase
+// ════════════════════════════════════════════
+async function init() {
+  if (!sb) { hideLo(); renderFeatured(); return; }
+  try {
+    const { data:{ session } } = await sb.auth.getSession();
+    if (session?.user) { currentUser = session.user; await loadLibrary(); }
+    sb.auth.onAuthStateChange(async (_event, session) => {
+      currentUser = session?.user || null;
+      if (currentUser) await loadLibrary(); else userLibrary = [];
+      updateNavAuth();
+      renderFeatured();
+    });
+  } catch(e) { console.warn('Auth error', e); }
+  hideLo();
+  renderFeatured();
+  updateNavAuth();
+}
+
+function hideLo() { document.getElementById('page-loader').classList.add('hide'); }
+
+// ════════════════════════════════════════════
+//  LIBRARY — Supabase DB
+// ════════════════════════════════════════════
+async function loadLibrary() {
+  if (!sb || !currentUser) return;
+  try {
+    const { data, error } = await sb.from('library').select('*').eq('user_id', currentUser.id);
+    if (!error && data) userLibrary = data;
+  } catch(e) { console.warn('Library load error', e); }
+}
+
+async function addToLibrary(template, type, pricePaid=0) {
+  if (!currentUser || !sb) return;
+  const exists = userLibrary.some(l => l.template_id === template.id);
+  if (exists) return;
+  try {
+    const { data, error } = await sb.from('library').insert({
+      user_id: currentUser.id,
+      template_id: template.id,
+      type,
+      price_paid: pricePaid,
+      purchased_at: new Date().toISOString()
+    }).select().single();
+    if (!error && data) userLibrary.push(data);
+  } catch(e) { console.warn('Library insert error', e); }
+}
+
+function inLibrary(id) { return userLibrary.some(l => l.template_id === id); }
+
+// ════════════════════════════════════════════
+//  NAVIGATION
+// ════════════════════════════════════════════
+function navigate(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  document.getElementById('nav-' + page)?.classList.add('active');
+  window.scrollTo({ top:0, behavior:'smooth' });
+  if (page === 'library') renderLibrary();
+  if (page === 'templates') renderAllTemplates();
+  if (page === 'contact' && currentUser) {
+    document.getElementById('c-email').value = currentUser.email || '';
+    document.getElementById('c-name').value = currentUser.user_metadata?.name || '';
+  }
+}
+
+// ════════════════════════════════════════════
+//  RENDER HELPERS
+// ════════════════════════════════════════════
+function buildPreview(t) {
+  return `<div class="template-preview ${t.previewClass}">
+    <div class="mock-browser">
+      <div class="mock-bar"><div class="mock-dot" style="background:#f06464;"></div><div class="mock-dot" style="background:#f5c518;"></div><div class="mock-dot" style="background:#4ecb8d;"></div></div>
+      <div class="mock-content"><div class="mock-line"></div><div class="mock-line short"></div><div class="mock-btn-preview"></div><div class="mock-line shorter"></div></div>
+    </div>
+    <div class="template-preview-overlay"><button class="preview-btn" onclick="event.stopPropagation();openDetail('${t.id}')">Voir détail</button></div>
+  </div>`;
+}
+
+function buildCard(t) {
+  const owned = inLibrary(t.id);
+  const priceHtml = t.free ? `<span class="price free">Gratuit</span>` : `<span class="price"><sup>€</sup>${t.price}</span>`;
+  let actionBtn;
+  if (owned) actionBtn = `<button class="btn-download btn-dl-free" onclick="event.stopPropagation();reDownload('${t.id}')">⬇ Re-télécharger</button>`;
+  else if (t.free) actionBtn = `<button class="btn-download btn-dl-free" onclick="event.stopPropagation();triggerFree('${t.id}')">Télécharger</button>`;
+  else actionBtn = `<button class="btn-download btn-dl-paid" onclick="event.stopPropagation();triggerBuy('${t.id}')">Acheter</button>`;
+  return `<div class="template-card" onclick="openDetail('${t.id}')">
+    ${buildPreview(t)}
+    <div class="template-body">
+      <div class="template-tags"><span class="tag tag-cat">${t.tag}</span><span class="tag ${t.free?'tag-free':'tag-paid'}">${t.free?'Gratuit':'Payant'}</span>${owned?`<span class="tag tag-free">✓ Possédé</span>`:''}</div>
+      <div class="template-name">${t.name}</div>
+      <div class="template-desc">${t.desc}</div>
+      <ul class="template-features">${t.features.slice(0,3).map(f=>`<li>${f}</li>`).join('')}</ul>
+      <div class="template-footer">${priceHtml}${actionBtn}</div>
+    </div>
+  </div>`;
+}
+
+function renderFeatured() {
+  const el = document.getElementById('featured-grid');
+  if (el) el.innerHTML = templates.slice(0,3).map(buildCard).join('');
+}
+
+function renderAllTemplates() {
+  const search = (document.getElementById('search-input')?.value || '').toLowerCase();
+  const filtered = templates.filter(t => {
+    const matchCat = currentFilter==='all'||(currentFilter==='free'&&t.free)||(currentFilter==='paid'&&!t.free)||t.category===currentFilter;
+    const matchSearch = !search||t.name.toLowerCase().includes(search)||t.tag.toLowerCase().includes(search)||t.category.includes(search);
+    return matchCat && matchSearch;
+  });
+  const el = document.getElementById('all-templates-grid');
+  if (el) el.innerHTML = filtered.length ? filtered.map(buildCard).join('') : `<div style="grid-column:1/-1;text-align:center;padding:4rem;color:var(--text3);">Aucun template trouvé.</div>`;
+}
+
+function setFilter(f, btn) {
+  currentFilter = f;
+  document.querySelectorAll('#filter-bar .filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderAllTemplates();
+}
+
+// ════════════════════════════════════════════
+//  LIBRARY RENDER
+// ════════════════════════════════════════════
+function renderLibrary() {
+  const el = document.getElementById('library-grid');
+  if (!el) return;
+  if (!currentUser) {
+    el.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><div class="ei">🔐</div><h3>Connectez-vous pour voir votre bibliothèque</h3><p>Votre bibliothèque est synchronisée sur tous vos appareils.</p><button class="btn-sm btn-primary" onclick="openModal('modal-login')">Se connecter</button></div>`;
+    return;
+  }
+  const filtered = libTabFilter==='all' ? userLibrary : userLibrary.filter(l => libTabFilter==='free' ? l.type==='free' : l.type==='paid');
+  document.getElementById('lib-subtitle').textContent = `${userLibrary.length} template${userLibrary.length>1?'s':''} dans votre bibliothèque.`;
+  if (!filtered.length) {
+    el.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><div class="ei">📦</div><h3>Aucun template ici pour l'instant</h3><p>Explorez le catalogue et téléchargez vos premiers templates.</p><button class="btn-sm btn-primary" onclick="navigate('templates')">Explorer les templates</button></div>`;
+    return;
+  }
+  el.innerHTML = filtered.map(item => {
+    const t = templates.find(x => x.id === item.template_id) || {};
+    const date = item.purchased_at ? new Date(item.purchased_at).toLocaleDateString('fr-FR') : '—';
+    return `<div class="lib-card">
+      <div class="lib-icon ${t.previewClass||''}">${t.emoji||'📄'}</div>
+      <div class="lib-info">
+        <div class="lib-name">${t.name||item.template_id}</div>
+        <div class="lib-date">${item.type==='free'?'Téléchargé le':'Acheté le'} ${date}</div>
+        <span class="lib-badge ${item.type==='free'?'tag-free':'tag-paid'}">${item.type==='free'?'✓ Gratuit':'★ Payant'}</span>
+      </div>
+      <div class="lib-actions">
+        <button class="btn-icon" title="Télécharger" onclick="reDownload('${t.id||item.template_id}')">⬇</button>
+        <button class="btn-icon" title="Renvoyer email" onclick="resendEmail('${t.name||item.template_id}',this)">✉</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function setLibTab(tab, btn) {
+  libTabFilter = tab;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderLibrary();
+}
+
+// ════════════════════════════════════════════
+//  DETAIL MODAL
+// ════════════════════════════════════════════
+function openDetail(id) {
+  const t = templates.find(x => x.id === id); if (!t) return;
+  currentTemplate = t;
+  document.getElementById('detail-name').textContent = t.name;
+  document.getElementById('detail-desc').textContent = t.desc;
+  document.getElementById('detail-price').innerHTML = t.free ? '<span style="color:var(--green)">Gratuit</span>' : `<sup>€</sup>${t.price}`;
+  document.getElementById('detail-tags').innerHTML = `<span class="tag tag-cat">${t.tag}</span><span class="tag ${t.free?'tag-free':'tag-paid'}">${t.free?'Gratuit':'Payant'}</span>`;
+  document.getElementById('detail-features').innerHTML = t.features.map(f=>`<li>${f}</li>`).join('');
+  document.getElementById('detail-preview-mini').className = t.previewClass;
+  document.getElementById('detail-preview-mini').textContent = t.emoji;
+  const owned = inLibrary(t.id);
+  const btn = document.getElementById('detail-action');
+  if (owned) { btn.textContent='⬇ Re-télécharger'; btn.onclick=()=>{closeModal('modal-detail');reDownload(t.id);}; }
+  else if (t.free) { btn.textContent='📥 Télécharger gratuitement'; btn.onclick=()=>{closeModal('modal-detail');triggerFree(t.id);}; }
+  else { btn.textContent=`🛒 Acheter pour €${t.price}`; btn.onclick=()=>{closeModal('modal-detail');triggerBuy(t.id);}; }
+  openModal('modal-detail');
+}
+
+// ════════════════════════════════════════════
+//  FREE DOWNLOAD
+// ════════════════════════════════════════════
+function triggerFree(id) {
+  currentTemplate = templates.find(t => t.id === id);
+  document.getElementById('free-modal-title').textContent = `Télécharger ${currentTemplate.name}`;
+  document.getElementById('free-form').style.display = 'block';
+  document.getElementById('free-success').style.display = 'none';
+  document.getElementById('free-email').value = currentUser?.email || '';
+  openModal('modal-free');
+}
+
+async function submitFreeDownload() {
+  const email = document.getElementById('free-email').value.trim();
+  const err = document.getElementById('free-email-error');
+  if (!email || !email.includes('@')) { err.classList.add('show'); return; }
+  err.classList.remove('show');
+  const btn = document.getElementById('free-submit-btn');
+  btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Envoi…';
+  try {
+    // ── Appel Supabase Edge Function (voir GUIDE.md) ──
+    if (sb) {
+      await sb.functions.invoke('send-download-email', {
+        body: { email, name: document.getElementById('free-name').value, templateId: currentTemplate.id, type:'free' }
+      });
+      if (currentUser) await addToLibrary(currentTemplate, 'free');
+    }
+    document.getElementById('free-form').style.display = 'none';
+    document.getElementById('free-success').style.display = 'block';
+    renderFeatured();
+    showToast(`Lien envoyé à ${email} !`, 'success');
+  } catch(e) {
+    showToast('Erreur lors de l\'envoi. Réessayez.', 'error');
+  }
+  btn.disabled = false; btn.textContent = 'Recevoir le lien par email →';
+}
+
+// ════════════════════════════════════════════
+//  BUY — PayPal JS SDK
+// ════════════════════════════════════════════
+function triggerBuy(id) {
+  currentTemplate = templates.find(t => t.id === id);
+  document.getElementById('buy-modal-title').textContent = `Acheter ${currentTemplate.name}`;
+  document.getElementById('buy-name-display').textContent = currentTemplate.name;
+  document.getElementById('buy-price-display').textContent = `€${currentTemplate.price}`;
+  document.getElementById('buy-email').value = currentUser?.email || '';
+  document.getElementById('paypal-button-container').innerHTML = '';
+  document.getElementById('buy-processing').style.display = 'none';
+  document.getElementById('buy-success').style.display = 'none';
+  document.getElementById('buy-email-area').style.display = 'block';
+  openModal('modal-buy');
+  loadPayPalButton();
+}
+
+function loadPayPalButton() {
+  if (PAYPAL_CLIENT === 'VOTRE_PAYPAL_CLIENT_ID') {
+    // Mode démo — pas de vraie clé PayPal
+    document.getElementById('paypal-button-container').innerHTML = `
+      <div style="background:var(--bg3);border:1px solid var(--border);border-radius:9px;padding:1.25rem;text-align:center;">
+        <div class="paypal-logo" style="font-size:1.4rem;margin-bottom:.5rem;"><span class="pp1">Pay</span><span class="pp2">Pal</span></div>
+        <p style="font-size:.83rem;color:var(--text2);margin-bottom:1rem;">Bouton PayPal — Configurez votre <code>PAYPAL_CLIENT</code> pour l'activer (voir guide)</p>
+        <button class="btn-full btn-gold" onclick="simulatePurchase()" style="margin-top:0;">Simuler un paiement (démo) →</button>
+      </div>`;
+    return;
+  }
+  if (!paypalLoaded) {
+    const script = document.createElement('script');
+    script.src = `https://www.paypal.com/sdk/js?client-id=${PAYPAL_CLIENT}&currency=EUR`;
+    script.onload = () => { paypalLoaded = true; renderPayPalButtons(); };
+    document.head.appendChild(script);
+  } else { renderPayPalButtons(); }
+}
+
+function renderPayPalButtons() {
+  if (typeof paypal === 'undefined') return;
+  paypal.Buttons({
+    createOrder: (data, actions) => {
+      const email = document.getElementById('buy-email').value.trim();
+      if (!email || !email.includes('@')) { document.getElementById('buy-email-error').classList.add('show'); throw new Error('Email requis'); }
+      document.getElementById('buy-email-error').classList.remove('show');
+      return actions.order.create({
+        purchase_units: [{ amount:{ value: currentTemplate.price.toString(), currency_code:'EUR' }, description: `TemplateShop — ${currentTemplate.name}` }]
+      });
+    },
+    onApprove: async (data, actions) => {
+      document.getElementById('paypal-button-container').style.display = 'none';
+      document.getElementById('buy-email-area').style.display = 'none';
+      document.getElementById('buy-processing').style.display = 'block';
+      const prog = document.getElementById('buy-progress');
+      setTimeout(() => prog.style.width = '70%', 100);
+      const order = await actions.order.capture();
+      // ── Vérification côté serveur via Edge Function ──
+      try {
+        if (sb) {
+          await sb.functions.invoke('verify-paypal-payment', {
+            body: { orderId: order.id, templateId: currentTemplate.id, email: document.getElementById('buy-email').value.trim() }
+          });
+          if (currentUser) await addToLibrary(currentTemplate, 'paid', currentTemplate.price);
+        }
+      } catch(e) { console.warn('PayPal verify error', e); }
+      prog.style.width = '100%';
+      setTimeout(() => {
+        document.getElementById('buy-processing').style.display = 'none';
+        document.getElementById('buy-success').style.display = 'block';
+        renderFeatured();
+        showToast('Achat confirmé ! Email envoyé.', 'success');
+      }, 500);
+    },
+    onError: (err) => { showToast('Erreur PayPal. Réessayez.', 'error'); console.error(err); }
+  }).render('#paypal-button-container');
+}
+
+function simulatePurchase() {
+  const email = document.getElementById('buy-email').value.trim();
+  if (!email || !email.includes('@')) { document.getElementById('buy-email-error').classList.add('show'); return; }
+  document.getElementById('buy-email-area').style.display = 'none';
+  document.getElementById('paypal-button-container').style.display = 'none';
+  document.getElementById('buy-processing').style.display = 'block';
+  const prog = document.getElementById('buy-progress');
+  setTimeout(() => prog.style.width = '60%', 100);
+  setTimeout(() => prog.style.width = '100%', 2000);
+  setTimeout(async () => {
+    if (currentUser) await addToLibrary(currentTemplate, 'paid', currentTemplate.price);
+    document.getElementById('buy-processing').style.display = 'none';
+    document.getElementById('buy-success').style.display = 'block';
+    renderFeatured(); renderLibrary();
+    showToast('Achat simulé confirmé !', 'success');
+  }, 2800);
+}
+
+// ════════════════════════════════════════════
+//  RE-DOWNLOAD & RESEND
+// ════════════════════════════════════════════
+async function reDownload(id) {
+  const t = templates.find(x => x.id === id);
+  showToast(`Téléchargement de ${t?.name} lancé !`, 'success');
+  // En production : générer une URL signée S3/Supabase Storage et déclencher le téléchargement
+  // const { data } = await sb.storage.from('templates').createSignedUrl(t.id + '.zip', 3600);
+  // window.open(data.signedUrl);
+}
+
+async function resendEmail(name, btn) {
+  if (!currentUser) { showToast('Connectez-vous pour renvoyer l\'email.', 'error'); return; }
+  btn.textContent = '…'; btn.disabled = true;
+  try {
+    if (sb) {
+      await sb.functions.invoke('resend-download-email', { body: { email: currentUser.email, templateName: name } });
+    }
+    showToast(`Email renvoyé pour ${name} !`, 'success');
+  } catch(e) { showToast('Erreur. Réessayez.', 'error'); }
+  btn.textContent = '✉'; btn.disabled = false;
+}
+
+// ════════════════════════════════════════════
+//  CONTACT FORM
+// ════════════════════════════════════════════
+async function submitContact() {
+  const name = document.getElementById('c-name').value.trim();
+  const email = document.getElementById('c-email').value.trim();
+  const subject = document.getElementById('c-subject').value;
+  const message = document.getElementById('c-message').value.trim();
+  if (!name || !email || !subject || !message) { showToast('Tous les champs marqués * sont obligatoires.', 'error'); return; }
+  const btn = document.getElementById('contact-submit-btn');
+  btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Envoi…';
+  try {
+    if (sb) {
+      await sb.from('contact_messages').insert({ name, email, subject, message });
+      // optionnel : sb.functions.invoke('send-contact-notification', { body: { name, email, subject, message } })
+    }
+    document.getElementById('contact-form-content').style.display = 'none';
+    document.getElementById('contact-success').style.display = 'block';
+  } catch(e) {
+    showToast('Erreur lors de l\'envoi. Réessayez.', 'error');
+  }
+  btn.disabled = false; btn.textContent = 'Envoyer le message →';
+}
+
+function resetContact() {
+  document.getElementById('c-name').value = '';
+  document.getElementById('c-email').value = '';
+  document.getElementById('c-subject').value = '';
+  document.getElementById('c-message').value = '';
+  document.getElementById('contact-form-content').style.display = 'block';
+  document.getElementById('contact-success').style.display = 'none';
+}
+
+// ════════════════════════════════════════════
+//  AUTH — Supabase
+// ════════════════════════════════════════════
+async function doLogin() {
+  const email = document.getElementById('login-email').value.trim();
+  const pwd = document.getElementById('login-password').value;
+  const err = document.getElementById('login-error');
+  const btn = document.getElementById('login-btn');
+  if (!email || !pwd) { err.textContent='Email et mot de passe requis.'; err.classList.add('show'); return; }
+  btn.disabled=true; btn.innerHTML='<span class="spinner"></span> Connexion…';
+  try {
+    if (sb) {
+      const { data, error } = await sb.auth.signInWithPassword({ email, password: pwd });
+      if (error) throw error;
+      currentUser = data.user;
+      await loadLibrary();
+      closeModal('modal-login');
+      updateNavAuth(); renderFeatured();
+      showToast(`Bienvenue, ${currentUser.user_metadata?.name || email.split('@')[0]} !`, 'success');
+    } else {
+      // mode démo
+      currentUser = { id: 'demo', email, user_metadata:{ name: email.split('@')[0] } };
+      closeModal('modal-login'); updateNavAuth(); renderFeatured();
+      showToast('Connecté (mode démo)', 'success');
+    }
+    err.classList.remove('show');
+  } catch(e) {
+    err.textContent = e.message === 'Invalid login credentials' ? 'Email ou mot de passe incorrect.' : (e.message || 'Erreur de connexion.');
+    err.classList.add('show');
+  }
+  btn.disabled=false; btn.textContent='Se connecter';
+}
+
+async function doRegister() {
+  const name = document.getElementById('reg-name').value.trim();
+  const email = document.getElementById('reg-email').value.trim();
+  const pwd = document.getElementById('reg-password').value;
+  const err = document.getElementById('register-error');
+  const btn = document.getElementById('register-btn');
+  if (!email || !pwd || pwd.length < 8) { err.textContent='Email et mot de passe (8+ caractères) requis.'; err.classList.add('show'); return; }
+  btn.disabled=true; btn.innerHTML='<span class="spinner"></span> Création…';
+  try {
+    if (sb) {
+      const { data, error } = await sb.auth.signUp({
+        email, password: pwd,
+        options: { data:{ name }, emailRedirectTo: SITE_URL }
+      });
+      if (error) throw error;
+      closeModal('modal-register');
+      document.getElementById('verify-email-txt').textContent = email;
+      document.getElementById('verify-banner').style.display = 'block';
+      showToast('Compte créé ! Vérifiez votre email pour confirmer.', 'success');
+    } else {
+      currentUser = { id:'demo', email, user_metadata:{ name: name||email.split('@')[0] } };
+      closeModal('modal-register'); updateNavAuth(); renderFeatured();
+      showToast(`Compte créé ! Bienvenue, ${currentUser.user_metadata.name} 🎉`, 'success');
+    }
+    err.classList.remove('show');
+  } catch(e) {
+    err.textContent = e.message?.includes('already registered') ? 'Cet email est déjà utilisé.' : (e.message || 'Erreur lors de la création.');
+    err.classList.add('show');
+  }
+  btn.disabled=false; btn.textContent='Créer mon compte gratuit';
+}
+
+async function doForgotPassword() {
+  const email = document.getElementById('login-email').value.trim();
+  if (!email) { showToast('Entrez d\'abord votre email ci-dessus.', 'error'); return; }
+  if (sb) {
+    await sb.auth.resetPasswordForEmail(email, { redirectTo: SITE_URL + '/?reset=true' });
+  }
+  showToast(`Email de réinitialisation envoyé à ${email} !`, 'success');
+}
+
+async function resendVerification() {
+  const email = document.getElementById('verify-email-txt').textContent;
+  if (sb && email) {
+    await sb.auth.resend({ type:'signup', email });
+    showToast('Email de vérification renvoyé !', 'success');
+  }
+}
+
+async function doLogout() {
+  if (sb) await sb.auth.signOut();
+  currentUser = null; userLibrary = [];
+  updateNavAuth(); navigate('home');
+  document.getElementById('verify-banner').style.display = 'none';
+  showToast('Déconnecté.', 'success');
+}
+
+function updateNavAuth() {
+  const el = document.getElementById('nav-actions');
+  if (currentUser) {
+    const name = currentUser.user_metadata?.name || currentUser.email?.split('@')[0] || '?';
+    const initials = name.slice(0,2).toUpperCase();
+    el.innerHTML = `<div class="user-badge" onclick="navigate('library')"><div class="avatar">${initials}</div><span>${name}</span></div><button class="btn-sm btn-ghost" onclick="doLogout()">Déconnexion</button>`;
+  } else {
+    el.innerHTML = `<button class="btn-sm btn-ghost" onclick="openModal('modal-login')">Se connecter</button><button class="btn-sm btn-primary" onclick="openModal('modal-register')">S'inscrire</button>`;
+  }
+}
+
+// ════════════════════════════════════════════
+//  MODALS
+// ════════════════════════════════════════════
+function openModal(id) { document.getElementById(id).classList.add('open'); document.body.style.overflow='hidden'; }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); document.body.style.overflow=''; }
+document.querySelectorAll('.modal-overlay').forEach(o => o.addEventListener('click', e => { if(e.target===o) closeModal(o.id); }));
+document.addEventListener('keydown', e => { if(e.key==='Escape') document.querySelectorAll('.modal-overlay.open').forEach(o => closeModal(o.id)); });
+
+// ════════════════════════════════════════════
+//  FAQ TOGGLE
+// ════════════════════════════════════════════
+function toggleFaq(el) { el.closest('.faq-item').classList.toggle('open'); }
+
+// ════════════════════════════════════════════
+//  TOAST
+// ════════════════════════════════════════════
+let toastTimer;
+function showToast(msg, type='success') {
+  const t = document.getElementById('toast');
+  t.textContent=msg; t.className=`show ${type}`;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+// ════════════════════════════════════════════
+//  START
+// ════════════════════════════════════════════
+init();
+</script>
+</body>
+</html>
